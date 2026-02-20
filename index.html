@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CINEMATIC · music licensing MVP</title>
+  <title>CINEMATIC · music licensing platform</title>
   <!-- Font Awesome 6 (free) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <!-- Google Fonts: Inter & outfit for clean modern look -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
   <style>
     * {
       margin: 0;
@@ -17,43 +17,35 @@
 
     body {
       font-family: 'Inter', sans-serif;
-      background: #fbfdff;
-      color: #121826;
-      line-height: 1.5;
-    }
-
-    h1, h2, h3 {
-      font-weight: 600;
-      letter-spacing: -0.02em;
+      background: #f8fafc;
+      color: #0f172a;
     }
 
     .container {
-      max-width: 1280px;
+      max-width: 1400px;
       margin: 0 auto;
       padding: 0 2rem;
     }
 
-    /* navigation */
+    /* Navigation */
     .navbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1.2rem 2rem;
-      background: #ffffffdd;
-      backdrop-filter: blur(6px);
-      border-bottom: 1px solid #eaeef5;
+      padding: 1rem 2rem;
+      background: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 100;
     }
 
     .logo {
       font-weight: 700;
-      font-size: 1.7rem;
-      background: linear-gradient(145deg, #192132, #2e3b5e);
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, #1e293b, #3b4f7a);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      letter-spacing: -0.02em;
     }
 
     .nav-links {
@@ -64,121 +56,163 @@
 
     .nav-links a {
       text-decoration: none;
-      color: #1e293b;
+      color: #334155;
       font-weight: 500;
-      transition: 0.2s;
-      font-size: 1rem;
-    }
-
-    .nav-links a:hover {
-      color: #3e5a9c;
-    }
-
-    .btn-outline {
-      border: 1.5px solid #1e293b;
-      padding: 0.5rem 1.3rem;
-      border-radius: 40px;
-      font-weight: 600;
-      background: transparent;
+      cursor: pointer;
+      padding: 0.5rem 0;
+      border-bottom: 2px solid transparent;
       transition: 0.2s;
     }
 
-    .btn-outline:hover {
+    .nav-links a:hover, .nav-links a.active {
+      color: #1e293b;
+      border-bottom-color: #3b4f7a;
+    }
+
+    .login-btn {
       background: #1e293b;
+      color: white !important;
+      padding: 0.5rem 1.5rem !important;
+      border-radius: 30px;
+      border-bottom: none !important;
+    }
+
+    .login-btn:hover {
+      background: #2e3f5e;
       color: white !important;
     }
 
-    /* page sections (each acts like a separate WP page) */
-    .page-section {
-      padding: 4rem 0;
-      border-bottom: 1px solid #edf2f9;
-    }
-
-    .section-title {
-      font-size: 2.2rem;
-      margin-bottom: 2.5rem;
-      font-weight: 650;
-    }
-
-    /* landing hero */
-    .hero {
+    /* User Menu */
+    .user-menu {
       display: flex;
       align-items: center;
-      gap: 3rem;
-      flex-wrap: wrap;
+      gap: 1rem;
     }
 
-    .hero-left {
-      flex: 1 1 300px;
-    }
-
-    .hero-left h1 {
-      font-size: 3.2rem;
-      line-height: 1.2;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero-left p {
-      font-size: 1.2rem;
-      color: #475569;
-      margin-bottom: 2rem;
-      max-width: 500px;
-    }
-
-    .hero-right {
-      flex: 1 1 300px;
-      background: #e2e9ff;
-      border-radius: 40px;
-      padding: 2rem;
-      min-height: 260px;
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      background: #3b4f7a;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 20px 35px -8px rgba(25, 33, 50, 0.15);
-      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" opacity="0.1"><path d="M60 80 L90 120 L60 160 L30 120 Z" fill="%233b4a7a"/><circle cx="140" cy="100" r="25" fill="%233b4a7a"/></svg>');
-      background-repeat: no-repeat;
-      background-position: center;
-    }
-
-    .hero-right i {
-      font-size: 5rem;
-      color: #1e2b4f;
-      opacity: 0.5;
-    }
-
-    .btn-primary {
-      background: #1e293b;
       color: white;
-      border: none;
-      padding: 0.9rem 2.5rem;
-      border-radius: 40px;
       font-weight: 600;
-      font-size: 1rem;
       cursor: pointer;
-      transition: 0.15s;
-      border: 1px solid #1e293b;
     }
 
-    .btn-primary:hover {
-      background: #2e3f5e;
+    .user-dropdown {
+      position: absolute;
+      top: 70px;
+      right: 2rem;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      padding: 1rem 0;
+      min-width: 200px;
+      display: none;
     }
 
-    /* music library grid (custom post type simulation) */
+    .user-dropdown.show {
+      display: block;
+    }
+
+    .user-dropdown a {
+      display: block;
+      padding: 0.75rem 1.5rem;
+      color: #334155;
+      text-decoration: none;
+      transition: 0.1s;
+    }
+
+    .user-dropdown a:hover {
+      background: #f1f5f9;
+    }
+
+    /* Page Sections */
+    .page-section {
+      padding: 3rem 0;
+      min-height: calc(100vh - 140px);
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      font-weight: 600;
+    }
+
+    /* Dashboard Layouts */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 2rem;
+    }
+
+    .dashboard-sidebar {
+      background: white;
+      border-radius: 20px;
+      padding: 1.5rem;
+      height: fit-content;
+    }
+
+    .dashboard-sidebar a {
+      display: block;
+      padding: 0.75rem 1rem;
+      color: #475569;
+      text-decoration: none;
+      border-radius: 10px;
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+    }
+
+    .dashboard-sidebar a:hover, .dashboard-sidebar a.active {
+      background: #f1f5f9;
+      color: #1e293b;
+    }
+
+    .dashboard-content {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+    }
+
+    /* Cards & Grids */
+    .track-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .track-card {
+      background: white;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      border: 1px solid #e2e8f0;
+      transition: 0.2s;
+    }
+
+    .track-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
     .filter-bar {
       display: flex;
-      gap: 0.8rem;
+      gap: 0.75rem;
       flex-wrap: wrap;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2rem;
     }
 
     .filter-btn {
-      background: white;
-      border: 1px solid #cfddee;
       padding: 0.5rem 1.5rem;
-      border-radius: 40px;
-      font-weight: 500;
+      border: 1px solid #e2e8f0;
+      border-radius: 30px;
+      background: white;
       cursor: pointer;
-      transition: all 0.1s;
+      transition: 0.2s;
     }
 
     .filter-btn.active, .filter-btn:hover {
@@ -187,469 +221,859 @@
       border-color: #1e293b;
     }
 
-    .track-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 2rem;
-    }
-
-    .track-card {
-      background: white;
-      border-radius: 28px;
-      padding: 1.6rem;
-      box-shadow: 0 15px 30px -12px rgba(0,0,0,0.1);
-      border: 1px solid #f0f4fe;
-      transition: 0.2s;
-    }
-
-    .track-card:hover {
-      transform: translateY(-5px);
-    }
-
-    .track-cat {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #62748e;
-      margin-bottom: 0.4rem;
-    }
-
-    .track-title {
-      font-weight: 700;
-      font-size: 1.4rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .track-desc {
-      color: #475569;
-      font-size: 0.9rem;
-      margin: 0.5rem 0 1rem;
-    }
-
-    .track-meta {
-      display: flex;
-      justify-content: space-between;
-      color: #3b4a62;
-      font-size: 0.9rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .audio-preview {
+    /* Audio Player */
+    .audio-player {
       display: flex;
       align-items: center;
-      gap: 0.8rem;
-      background: #f2f6fd;
-      border-radius: 60px;
-      padding: 0.4rem 0.8rem 0.4rem 1rem;
+      gap: 1rem;
+      margin-top: 1rem;
+      padding: 0.5rem;
+      background: #f8fafc;
+      border-radius: 40px;
     }
 
     .play-btn {
-      background: white;
-      border: none;
       width: 36px;
       height: 36px;
       border-radius: 50%;
+      border: none;
+      background: white;
       color: #1e293b;
-      font-size: 1rem;
       cursor: pointer;
-      box-shadow: 0 4px 8px #dde3ed;
-      transition: 0.1s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     }
 
-    .play-btn:hover {
+    .play-btn.playing {
       background: #1e293b;
       color: white;
     }
 
-    .preview-wave {
+    .progress-bar {
       flex: 1;
-      height: 4px;
-      background: #d0daec;
-      border-radius: 4px;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 3px;
+      cursor: pointer;
       position: relative;
     }
 
-    .preview-wave::after {
-      content: '';
-      display: block;
-      width: 60%;
-      height: 4px;
+    .progress-fill {
+      height: 100%;
       background: #3b4f7a;
-      border-radius: 4px;
+      border-radius: 3px;
+      width: 0%;
     }
 
-    /* pricing cards */
-    .pricing-grid {
-      display: flex;
-      gap: 2rem;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin: 2rem 0 3rem;
+    .time-display {
+      font-size: 0.85rem;
+      color: #64748b;
     }
 
-    .plan-card {
-      background: white;
-      border-radius: 40px;
-      padding: 2.2rem 2rem;
-      flex: 1 1 260px;
-      border: 1px solid #eef3fc;
-      box-shadow: 0 20px 30px -10px #dbe1ec;
+    /* Forms */
+    .form-group {
+      margin-bottom: 1.5rem;
     }
 
-    .plan-card.popular {
-      border: 2px solid #263b5e;
-      transform: scale(1.02);
-    }
-
-    .price {
-      font-size: 2.5rem;
-      font-weight: 700;
-      margin: 1rem 0;
-    }
-
-    .stripe-btn, .paypal-btn {
-      display: inline-block;
-      background: #0057ff;
-      color: white;
-      border: none;
-      padding: 0.8rem 1.5rem;
-      border-radius: 50px;
-      font-weight: 600;
-      margin: 0.5rem 0.3rem;
-      cursor: pointer;
-      border: 1px solid #0057ff;
-    }
-
-    .paypal-btn {
-      background: #003087;
-      border-color: #003087;
-    }
-
-    .faq-item {
-      margin: 1rem 0;
-      background: #f8faff;
-      padding: 1.2rem 2rem;
-      border-radius: 60px;
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
       font-weight: 500;
     }
 
-    /* about page */
-    .about-grid {
-      display: flex;
-      gap: 3rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .about-text {
-      flex: 2;
-    }
-
-    .story-highlight {
-      background: #f0f5ff;
-      padding: 1.8rem;
-      border-radius: 40px;
-      font-style: italic;
-    }
-
-    /* contact / waitlist */
-    .contact-wrap {
-      display: flex;
-      gap: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .contact-form, .waitlist-box {
-      flex: 1 1 280px;
-      background: white;
-      border-radius: 40px;
-      padding: 2rem;
-      box-shadow: 0 10px 25px #eaedf5;
-    }
-
-    .input-group {
-      margin: 1.5rem 0;
-    }
-
-    .input-group input, .input-group textarea {
+    .form-group input, .form-group textarea, .form-group select {
       width: 100%;
-      padding: 1rem;
-      border: 1px solid #d7e0ec;
-      border-radius: 60px;
+      padding: 0.75rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
       font-family: inherit;
     }
 
-    .mailchimp-note {
-      background: #ecf3fa;
-      border-radius: 60px;
-      padding: 0.8rem 1.5rem;
-      text-align: center;
-      font-size: 0.9rem;
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
     }
 
-    footer {
-      text-align: center;
+    .btn-primary {
+      background: #1e293b;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #2e3f5e;
+    }
+
+    .btn-success {
+      background: #059669;
+      color: white;
+    }
+
+    /* Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .data-table th, .data-table td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .data-table th {
+      background: #f8fafc;
+      font-weight: 600;
+    }
+
+    .badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .badge-success {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .badge-warning {
+      background: #fed7aa;
+      color: #92400e;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+    }
+
+    .modal.show {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 20px;
       padding: 2rem;
-      color: #5e6f8d;
+      max-width: 500px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
     }
 
-    /* responsive */
-    @media (max-width: 700px) {
-      .navbar {
-        flex-direction: column;
-        gap: 1rem;
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Toast Notifications */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: white;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      display: none;
+      z-index: 2000;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    /* Login Page */
+    .login-container {
+      max-width: 400px;
+      margin: 4rem auto;
+      padding: 2rem;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
       }
-      .hero-left h1 {
-        font-size: 2.5rem;
+      .nav-links {
+        display: none;
       }
     }
   </style>
 </head>
 <body>
-  <!-- navigation (acts as menu) -->
+  <!-- Navigation -->
   <nav class="navbar">
-    <div class="logo">CINEMATIC⏺</div>
+    <div class="logo" onclick="showPage('landing')" style="cursor: pointer;">CINEMATIC⏺</div>
     <div class="nav-links">
-      <a href="#" data-page="landing">Home</a>
-      <a href="#" data-page="music">Music</a>
-      <a href="#" data-page="pricing">Pricing</a>
-      <a href="#" data-page="about">About</a>
-      <a href="#" data-page="contact">Contact</a>
-      <a href="#" class="btn-outline">Join waitlist</a>
+      <a onclick="showPage('landing')" class="nav-link active">Home</a>
+      <a onclick="showPage('music')" class="nav-link">Music</a>
+      <a onclick="showPage('pricing')" class="nav-link">Pricing</a>
+      <a onclick="showPage('about')" class="nav-link">About</a>
+      <a onclick="showPage('contact')" class="nav-link">Contact</a>
+    </div>
+    <div class="user-menu">
+      <a onclick="showLoginModal()" class="login-btn" id="loginBtn">Login</a>
+      <div class="user-avatar" id="userAvatar" style="display: none;" onclick="toggleUserMenu()">JD</div>
     </div>
   </nav>
 
-  <!-- all page content: each section corresponds to a "page", but hidden via display -->
+  <!-- User Dropdown -->
+  <div class="user-dropdown" id="userDropdown">
+    <a onclick="showPage('client-dashboard'); hideUserMenu()">Client Dashboard</a>
+    <a onclick="showPage('admin-dashboard'); hideUserMenu()">Admin Dashboard</a>
+    <a onclick="logout()">Logout</a>
+  </div>
+
+  <!-- Main Content -->
   <main class="container">
-    <!-- 1. LANDING PAGE section -->
+    <!-- Landing Page -->
     <section id="landing" class="page-section">
-      <div class="hero">
-        <div class="hero-left">
-          <h1>Cinematic music for storytelling</h1>
-          <p>Royalty‑free, high‑end tracks for trailers, films, and creators. The mood starts here.</p>
-          <button class="btn-primary" onclick="switchPage('music')">Browse library →</button>
-        </div>
-        <div class="hero-right">
-          <i class="fas fa-circle-play"></i>
+      <div style="text-align: center; padding: 4rem 0;">
+        <h1 style="font-size: 3.5rem; margin-bottom: 1.5rem;">Cinematic Music for<br>Storytellers</h1>
+        <p style="font-size: 1.25rem; color: #475569; max-width: 600px; margin: 0 auto 2rem;">Royalty-free tracks for films, trailers, and creative projects. Start your free trial today.</p>
+        <div style="display: flex; gap: 1rem; justify-content: center;">
+          <button class="btn btn-primary" onclick="showPage('music')">Browse Library</button>
+          <button class="btn" style="background: #f1f5f9;" onclick="showPage('pricing')">View Pricing</button>
         </div>
       </div>
-      <div style="margin-top: 3rem; background:#f5f8ff; border-radius:60px; padding:1.5rem 2rem; text-align:center;">
-        ⚡ used by indie filmmakers & studios — early access now open
+      
+      <!-- Featured Tracks -->
+      <div style="margin-top: 4rem;">
+        <h2 class="section-title">Featured Tracks</h2>
+        <div class="track-grid">
+          <div class="track-card">
+            <span class="badge badge-success">Featured</span>
+            <h3 style="margin: 1rem 0 0.5rem;">Epic Horizon</h3>
+            <p style="color: #64748b;">Cinematic · 3:24</p>
+            <div class="audio-player" data-track="epic">
+              <button class="play-btn" onclick="togglePlay(this, 'epic')"><i class="fas fa-play"></i></button>
+              <div class="progress-bar" onclick="seek(event, this)">
+                <div class="progress-fill" style="width: 0%"></div>
+              </div>
+              <span class="time-display">0:00 / 3:24</span>
+            </div>
+          </div>
+          <div class="track-card">
+            <span class="badge badge-success">Featured</span>
+            <h3 style="margin: 1rem 0 0.5rem;">Frozen Peaks</h3>
+            <p style="color: #64748b;">Ambient · 2:58</p>
+            <div class="audio-player" data-track="frozen">
+              <button class="play-btn" onclick="togglePlay(this, 'frozen')"><i class="fas fa-play"></i></button>
+              <div class="progress-bar" onclick="seek(event, this)">
+                <div class="progress-fill" style="width: 0%"></div>
+              </div>
+              <span class="time-display">0:00 / 2:58</span>
+            </div>
+          </div>
+          <div class="track-card">
+            <span class="badge badge-success">Featured</span>
+            <h3 style="margin: 1rem 0 0.5rem;">Rise of Titans</h3>
+            <p style="color: #64748b;">Trailer · 2:15</p>
+            <div class="audio-player" data-track="titans">
+              <button class="play-btn" onclick="togglePlay(this, 'titans')"><i class="fas fa-play"></i></button>
+              <div class="progress-bar" onclick="seek(event, this)">
+                <div class="progress-fill" style="width: 0%"></div>
+              </div>
+              <span class="time-display">0:00 / 2:15</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 2. MUSIC LIBRARY page (Custom Post Type simulation) -->
+    <!-- Music Library -->
     <section id="music" class="page-section" style="display: none;">
-      <h2 class="section-title">🎵 music library</h2>
-      <!-- category filtering -->
+      <h2 class="section-title">Music Library</h2>
       <div class="filter-bar">
-        <span class="filter-btn active" data-filter="all">all</span>
-        <span class="filter-btn" data-filter="Cinematic">cinematic</span>
-        <span class="filter-btn" data-filter="Ambient">ambient</span>
-        <span class="filter-btn" data-filter="Trailer">trailer</span>
-        <span class="filter-btn" data-filter="Documentary">documentary</span>
+        <button class="filter-btn active" onclick="filterTracks('all', this)">All</button>
+        <button class="filter-btn" onclick="filterTracks('Cinematic', this)">Cinematic</button>
+        <button class="filter-btn" onclick="filterTracks('Ambient', this)">Ambient</button>
+        <button class="filter-btn" onclick="filterTracks('Trailer', this)">Trailer</button>
+        <button class="filter-btn" onclick="filterTracks('Documentary', this)">Documentary</button>
       </div>
-
-      <!-- tracks grid (WordPress CMS / ACF style) -->
+      
       <div class="track-grid" id="trackGrid">
-        <!-- track 1 (Cinematic) -->
-        <div class="track-card" data-category="Cinematic">
-          <div class="track-cat">Cinematic</div>
-          <div class="track-title">Epic Horizon</div>
-          <div class="track-desc">powerful brass & strings, soaring finale</div>
-          <div class="track-meta"><span>⏱ 3:24</span> <span>🔥 124 BPM</span></div>
-          <div class="audio-preview">
-            <button class="play-btn" onclick="alert('🎬 preview playing (simulated)')"><i class="fas fa-play"></i></button>
-            <div class="preview-wave"></div>
-          </div>
-        </div>
-        <!-- track 2 (Ambient) -->
-        <div class="track-card" data-category="Ambient">
-          <div class="track-cat">Ambient</div>
-          <div class="track-title">Frozen Peaks</div>
-          <div class="track-desc">ethereal pads, gentle piano</div>
-          <div class="track-meta"><span>⏱ 2:58</span> <span>🌙 80 BPM</span></div>
-          <div class="audio-preview">
-            <button class="play-btn" onclick="alert('❄️ ambient preview')"><i class="fas fa-play"></i></button>
-            <div class="preview-wave"></div>
-          </div>
-        </div>
-        <!-- track 3 (Trailer) -->
-        <div class="track-card" data-category="Trailer">
-          <div class="track-cat">Trailer</div>
-          <div class="track-title">Rise of Titans</div>
-          <div class="track-desc">percussion, choir, hybrid braams</div>
-          <div class="track-meta"><span>⏱ 2:15</span> <span>⚡ 140 BPM</span></div>
-          <div class="audio-preview">
-            <button class="play-btn" onclick="alert('💥 trailer hit preview')"><i class="fas fa-play"></i></button>
-            <div class="preview-wave"></div>
-          </div>
-        </div>
-        <!-- track 4 (Documentary) -->
-        <div class="track-card" data-category="Documentary">
-          <div class="track-cat">Documentary</div>
-          <div class="track-title">Human Stories</div>
-          <div class="track-desc">acoustic guitar, heartfelt cello</div>
-          <div class="track-meta"><span>⏱ 3:02</span> <span>🎬 95 BPM</span></div>
-          <div class="audio-preview">
-            <button class="play-btn" onclick="alert('📖 documentary preview')"><i class="fas fa-play"></i></button>
-            <div class="preview-wave"></div>
-          </div>
-        </div>
-        <!-- additional track (Cinematic) -->
-        <div class="track-card" data-category="Cinematic">
-          <div class="track-cat">Cinematic</div>
-          <div class="track-title">Last Kingdom</div>
-          <div class="track-desc">dark tension, epic drums</div>
-          <div class="track-meta"><span>⏱ 2:46</span> <span>🔥 110 BPM</span></div>
-          <div class="audio-preview">
-            <button class="play-btn" onclick="alert('🏰 cinematic preview')"><i class="fas fa-play"></i></button>
-            <div class="preview-wave"></div>
-          </div>
-        </div>
+        <!-- Tracks will be populated by JavaScript -->
       </div>
-      <p style="margin-top:2rem; background:#eef4fe; border-radius:60px; padding:1rem; text-align:center;"><i class="fas fa-headphones"></i> 26 tracks available – category filtering works ⚡</p>
     </section>
 
-    <!-- 3. PRICING page -->
+    <!-- Pricing Page -->
     <section id="pricing" class="page-section" style="display: none;">
-      <h2 class="section-title">💳 simple licensing</h2>
-      <div class="pricing-grid">
-        <div class="plan-card">
-          <h3>Creator</h3>
-          <div class="price">$12<span style="font-size:1rem;">/mo</span></div>
-          <p>10 downloads/month<br> Standard license</p>
-          <div><button class="stripe-btn" onclick="alert('Stripe link: pay $12')"><i class="fab fa-stripe"></i> stripe</button>
-          <button class="paypal-btn" onclick="alert('PayPal link: pay $12')"><i class="fab fa-paypal"></i> paypal</button></div>
+      <h2 class="section-title">Simple, Transparent Pricing</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 3rem 0;">
+        <div class="track-card" style="text-align: center;">
+          <h3>Basic</h3>
+          <div style="font-size: 2.5rem; font-weight: 700; margin: 1rem 0;">$12</div>
+          <p style="color: #64748b; margin-bottom: 1.5rem;">per month</p>
+          <ul style="list-style: none; text-align: left; margin-bottom: 2rem;">
+            <li style="margin: 0.5rem 0;">✓ 10 downloads/month</li>
+            <li style="margin: 0.5rem 0;">✓ Standard license</li>
+            <li style="margin: 0.5rem 0;">✓ MP3 format</li>
+          </ul>
+          <button class="btn btn-primary" style="width: 100%;" onclick="processPayment('basic')">Subscribe with Stripe</button>
+          <button class="btn" style="width: 100%; margin-top: 0.5rem;" onclick="processPayment('basic', 'paypal')">Pay with PayPal</button>
         </div>
-        <div class="plan-card popular">
-          <h3>Studio <span style="background:#263b5e; color:white; padding:0.2rem 1rem; border-radius:60px; font-size:0.8rem;">popular</span></h3>
-          <div class="price">$32<span style="font-size:1rem;">/mo</span></div>
-          <p>50 downloads<br/> 4K trailers & stems</p>
-          <div><button class="stripe-btn" onclick="alert('Stripe $32')"><i class="fab fa-stripe"></i> stripe</button>
-          <button class="paypal-btn" onclick="alert('PayPal $32')"><i class="fab fa-paypal"></i> paypal</button></div>
+        
+        <div class="track-card" style="text-align: center; border: 2px solid #3b4f7a; transform: scale(1.05);">
+          <span class="badge badge-success" style="margin-bottom: 1rem; display: inline-block;">Most Popular</span>
+          <h3>Studio</h3>
+          <div style="font-size: 2.5rem; font-weight: 700; margin: 1rem 0;">$32</div>
+          <p style="color: #64748b; margin-bottom: 1.5rem;">per month</p>
+          <ul style="list-style: none; text-align: left; margin-bottom: 2rem;">
+            <li style="margin: 0.5rem 0;">✓ 50 downloads/month</li>
+            <li style="margin: 0.5rem 0;">✓ Premium license</li>
+            <li style="margin: 0.5rem 0;">✓ WAV + stems</li>
+            <li style="margin: 0.5rem 0;">✓ Commercial use</li>
+          </ul>
+          <button class="btn btn-primary" style="width: 100%;" onclick="processPayment('studio')">Subscribe with Stripe</button>
+          <button class="btn" style="width: 100%; margin-top: 0.5rem;" onclick="processPayment('studio', 'paypal')">Pay with PayPal</button>
         </div>
-        <div class="plan-card">
+        
+        <div class="track-card" style="text-align: center;">
           <h3>Unlimited</h3>
-          <div class="price">$64<span style="font-size:1rem;">/mo</span></div>
-          <p>all-access + custom cues</p>
-          <div><button class="stripe-btn" onclick="alert('Stripe $64')"><i class="fab fa-stripe"></i> stripe</button>
-          <button class="paypal-btn" onclick="alert('PayPal $64')"><i class="fab fa-paypal"></i> paypal</button></div>
+          <div style="font-size: 2.5rem; font-weight: 700; margin: 1rem 0;">$64</div>
+          <p style="color: #64748b; margin-bottom: 1.5rem;">per month</p>
+          <ul style="list-style: none; text-align: left; margin-bottom: 2rem;">
+            <li style="margin: 0.5rem 0;">✓ Unlimited downloads</li>
+            <li style="margin: 0.5rem 0;">✓ Master license</li>
+            <li style="margin: 0.5rem 0;">✓ All formats</li>
+            <li style="margin: 0.5rem 0;">✓ Custom cues</li>
+          </ul>
+          <button class="btn btn-primary" style="width: 100%;" onclick="processPayment('unlimited')">Subscribe with Stripe</button>
+          <button class="btn" style="width: 100%; margin-top: 0.5rem;" onclick="processPayment('unlimited', 'paypal')">Pay with PayPal</button>
         </div>
       </div>
-      <h3 style="margin: 2rem 0 1rem;">📋 licensing FAQ</h3>
-      <div class="faq-item">🎬 Can I use music in festival films? – yes, all plans include festival license.</div>
-      <div class="faq-item">📀 What's the difference between standard and premium? – stems & separate tracks.</div>
-      <div class="faq-item">💳 do you offer refunds? – full refund within 14 days.</div>
-    </section>
-
-    <!-- 4. ABOUT page -->
-    <section id="about" class="page-section" style="display: none;">
-      <h2 class="section-title">about / our story</h2>
-      <div class="about-grid">
-        <div class="about-text">
-          <p style="font-size:1.2rem; margin-bottom:1.5rem;">We started as composers for indie trailers, frustrated by expensive library music. </p>
-          <div class="story-highlight">
-            <i class="fas fa-quote-left" style="margin-right:0.5rem;"></i> Cinematic is built to give filmmakers powerful, emotional music without the legal headache. No hidden fees, no confusion — just great tracks.
+      
+      <div style="margin-top: 3rem;">
+        <h3>Frequently Asked Questions</h3>
+        <div style="margin-top: 1.5rem;">
+          <div class="track-card" style="margin-bottom: 1rem;" onclick="toggleFAQ(this)">
+            <div style="display: flex; justify-content: space-between; cursor: pointer;">
+              <strong>What license do I get?</strong>
+              <span>▼</span>
+            </div>
+            <div class="faq-answer" style="display: none; margin-top: 1rem; color: #475569;">
+              All plans include a worldwide, royalty-free license for your projects.
+            </div>
           </div>
-          <p style="margin-top:2rem;">Based in Berlin & LA, our roaster includes award-winning composers. We believe in fair licensing.</p>
-        </div>
-        <div style="background: #dee7fc; border-radius: 40px; padding: 2rem; flex:1; text-align: center;">
-          <i class="fas fa-film" style="font-size: 4rem; color:#1f2b44;"></i>
-          <p style="margin-top:1rem;">mission: sound for vision</p>
+          <div class="track-card" style="margin-bottom: 1rem;" onclick="toggleFAQ(this)">
+            <div style="display: flex; justify-content: space-between; cursor: pointer;">
+              <strong>Can I cancel anytime?</strong>
+              <span>▼</span>
+            </div>
+            <div class="faq-answer" style="display: none; margin-top: 1rem; color: #475569;">
+              Yes, you can cancel your subscription at any time. No questions asked.
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. CONTACT / WAITLIST page -->
-    <section id="contact" class="page-section" style="display: none;">
-      <h2 class="section-title">✉️ join waitlist / contact</h2>
-      <div class="contact-wrap">
-        <div class="contact-form">
-          <h3>send message</h3>
-          <div class="input-group"><input type="text" placeholder="your name" value=""></div>
-          <div class="input-group"><input type="email" placeholder="email"></div>
-          <div class="input-group"><textarea rows="2" placeholder="question..."></textarea></div>
-          <button class="btn-primary" onclick="alert('message sent (demo)')">send</button>
+    <!-- About Page -->
+    <section id="about" class="page-section" style="display: none;">
+      <h2 class="section-title">Our Story</h2>
+      <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 3rem; align-items: center;">
+        <div>
+          <p style="font-size: 1.2rem; margin-bottom: 1.5rem;">We started as composers frustrated by expensive, complicated music licensing. Our mission is to provide high-quality cinematic music that's accessible to everyone.</p>
+          <p style="color: #475569; margin-bottom: 1rem;">Based in Berlin and Los Angeles, our team of award-winning composers creates music that elevates visual storytelling. We believe in fair pricing and transparent licensing.</p>
+          <div style="background: #f1f5f9; padding: 2rem; border-radius: 16px; margin-top: 2rem;">
+            <i class="fas fa-quote-left" style="font-size: 2rem; color: #94a3b8;"></i>
+            <p style="font-style: italic; margin: 1rem 0;">"Music should inspire, not complicate. That's why we built Cinematic."</p>
+          </div>
         </div>
-        <div class="waitlist-box">
-          <h3>🎧 get early access</h3>
-          <p style="margin: 1rem 0;">Be the first to download new tracks.</p>
-          <div class="input-group"><input type="email" placeholder="your@email.com"></div>
-          <button class="btn-primary" onclick="alert('✉️ mailchimp integration (demo) – you’d be subscribed')"><i class="fab fa-mailchimp"></i> subscribe via mailchimp</button>
-          <div class="mailchimp-note" style="margin-top: 2rem;">📬 no spam, just updates. Mailchimp connected.</div>
+        <div style="background: linear-gradient(135deg, #1e293b, #3b4f7a); padding: 3rem; border-radius: 20px; color: white; text-align: center;">
+          <i class="fas fa-music" style="font-size: 4rem; margin-bottom: 1rem;"></i>
+          <h3>10+ Years</h3>
+          <p>of composing experience</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact/Waitlist Page -->
+    <section id="contact" class="page-section" style="display: none;">
+      <h2 class="section-title">Get in Touch</h2>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+        <div class="track-card">
+          <h3 style="margin-bottom: 1.5rem;">Send us a message</h3>
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" id="contactName" placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="contactEmail" placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea id="contactMessage" rows="4" placeholder="How can we help?"></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="sendMessage()">Send Message</button>
+        </div>
+        
+        <div class="track-card">
+          <h3 style="margin-bottom: 1.5rem;">Join the Waitlist</h3>
+          <p style="color: #475569; margin-bottom: 1.5rem;">Be the first to know about new releases and exclusive content.</p>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="waitlistEmail" placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label>I'm a...</label>
+            <select id="waitlistRole">
+              <option>Filmmaker</option>
+              <option>Content Creator</option>
+              <option>Studio</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="joinWaitlist()">Join Waitlist</button>
+          <p style="margin-top: 1rem; font-size: 0.875rem; color: #64748b;">
+            <i class="fab fa-mailchimp"></i> We'll never spam you. Powered by Mailchimp.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Client Dashboard -->
+    <section id="client-dashboard" class="page-section" style="display: none;">
+      <h2 class="section-title">Client Dashboard</h2>
+      <div class="dashboard-grid">
+        <div class="dashboard-sidebar">
+          <a onclick="showDashboardContent('overview')" class="active">Overview</a>
+          <a onclick="showDashboardContent('downloads')">My Downloads</a>
+          <a onclick="showDashboardContent('favorites')">Favorites</a>
+          <a onclick="showDashboardContent('account')">Account Settings</a>
+          <a onclick="showDashboardContent('billing')">Billing</a>
+        </div>
+        <div class="dashboard-content" id="dashboardContent">
+          <!-- Content loaded dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="admin-dashboard" class="page-section" style="display: none;">
+      <h2 class="section-title">Admin Dashboard</h2>
+      <div class="dashboard-grid">
+        <div class="dashboard-sidebar">
+          <a onclick="showAdminContent('tracks')" class="active">Manage Tracks</a>
+          <a onclick="showAdminContent('users')">Users</a>
+          <a onclick="showAdminContent('subscriptions')">Subscriptions</a>
+          <a onclick="showAdminContent('analytics')">Analytics</a>
+          <a onclick="showAdminContent('settings')">Settings</a>
+        </div>
+        <div class="dashboard-content" id="adminContent">
+          <!-- Content loaded dynamically -->
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <p>© CINEMATIC music — mvp to validate demand. all previews work ☑️  elementor‑like experience (coded prototype)</p>
-  </footer>
+  <!-- Login Modal -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Login to Cinematic</h3>
+        <button class="close-modal" onclick="hideLoginModal()">&times;</button>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="your@email.com" value="demo@cinematic.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" value="demo123">
+      </div>
+      <button class="btn btn-primary" style="width: 100%;" onclick="login()">Login</button>
+      <p style="margin-top: 1rem; text-align: center; color: #64748b;">
+        Demo: use any email (admin@cinematic.com for admin)
+      </p>
+    </div>
+  </div>
 
-  <!-- simple interactive logic: filter + navigation pages -->
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
   <script>
-    // 1) page switching (works like multi-page SPA)
-    function switchPage(pageId) {
-      // hide all sections
+    // Track data
+    const tracks = [
+      { id: 1, title: 'Epic Horizon', category: 'Cinematic', duration: '3:24', description: 'Powerful brass & strings', bpm: '124' },
+      { id: 2, title: 'Frozen Peaks', category: 'Ambient', duration: '2:58', description: 'Ethereal pads, gentle piano', bpm: '80' },
+      { id: 3, title: 'Rise of Titans', category: 'Trailer', duration: '2:15', description: 'Epic percussion, choir', bpm: '140' },
+      { id: 4, title: 'Human Stories', category: 'Documentary', duration: '3:02', description: 'Acoustic guitar, cello', bpm: '95' },
+      { id: 5, title: 'Last Kingdom', category: 'Cinematic', duration: '2:46', description: 'Dark tension, epic drums', bpm: '110' },
+      { id: 6, title: 'Deep Space', category: 'Ambient', duration: '4:12', description: 'Synth pads, atmospheric', bpm: '70' }
+    ];
+
+    let currentUser = null;
+    let currentTrack = null;
+    let audioIntervals = {};
+
+    // Page navigation
+    function showPage(pageId) {
       document.querySelectorAll('.page-section').forEach(section => {
         section.style.display = 'none';
       });
-      // show selected
-      const target = document.getElementById(pageId);
-      if (target) target.style.display = 'block';
-      // update URL hash for reference
-      window.location.hash = pageId;
+      document.getElementById(pageId).style.display = 'block';
+      
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+      });
+      
+      // Update content if needed
+      if (pageId === 'music') {
+        renderTracks();
+      } else if (pageId === 'client-dashboard') {
+        showDashboardContent('overview');
+      } else if (pageId === 'admin-dashboard') {
+        showAdminContent('tracks');
+      }
     }
 
-    // listen to nav clicks
-    document.querySelectorAll('.nav-links a').forEach(link => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        const page = link.getAttribute('data-page');
-        if (page) switchPage(page);
-        else if (link.classList.contains('btn-outline')) switchPage('contact'); // waitlist CTA goes to contact
-      });
-    });
+    // Render music tracks
+    function renderTracks(filter = 'all') {
+      const grid = document.getElementById('trackGrid');
+      if (!grid) return;
+      
+      const filtered = filter === 'all' ? tracks : tracks.filter(t => t.category === filter);
+      
+      grid.innerHTML = filtered.map(track => `
+        <div class="track-card" data-category="${track.category}">
+          <span class="badge badge-success">${track.category}</span>
+          <h3 style="margin: 1rem 0 0.5rem;">${track.title}</h3>
+          <p style="color: #64748b;">${track.description}</p>
+          <div style="display: flex; justify-content: space-between; margin: 1rem 0; color: #64748b;">
+            <span>⏱ ${track.duration}</span>
+            <span>⚡ ${track.bpm} BPM</span>
+          </div>
+          <div class="audio-player" data-track="${track.id}">
+            <button class="play-btn" onclick="togglePlay(this, ${track.id})"><i class="fas fa-play"></i></button>
+            <div class="progress-bar" onclick="seek(event, this)">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+            <span class="time-display">0:00 / ${track.duration}</span>
+          </div>
+        </div>
+      `).join('');
+    }
 
-    // if hash exists on load (e.g., #music)
-    window.addEventListener('load', () => {
-      const hash = window.location.hash.substring(1); // remove #
-      if (hash && ['landing','music','pricing','about','contact'].includes(hash)) {
-        switchPage(hash);
+    // Filter tracks
+    function filterTracks(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTracks(category);
+    }
+
+    // Audio player functions
+    function togglePlay(btn, trackId) {
+      const player = btn.closest('.audio-player');
+      const progressFill = player.querySelector('.progress-fill');
+      const timeDisplay = player.querySelector('.time-display');
+      
+      if (currentTrack === trackId) {
+        // Stop current track
+        clearInterval(audioIntervals[trackId]);
+        btn.innerHTML = '<i class="fas fa-play"></i>';
+        btn.classList.remove('playing');
+        currentTrack = null;
       } else {
-        switchPage('landing'); // default landing
+        // Stop any playing track
+        if (currentTrack) {
+          const oldBtn = document.querySelector(`[data-track="${currentTrack}"] .play-btn`);
+          if (oldBtn) {
+            oldBtn.innerHTML = '<i class="fas fa-play"></i>';
+            oldBtn.classList.remove('playing');
+            clearInterval(audioIntervals[currentTrack]);
+          }
+        }
+        
+        // Play new track
+        btn.innerHTML = '<i class="fas fa-pause"></i>';
+        btn.classList.add('playing');
+        currentTrack = trackId;
+        
+        // Simulate progress
+        let progress = 0;
+        const duration = tracks.find(t => t.id == trackId)?.duration || '3:00';
+        const totalSeconds = parseInt(duration.split(':')[0]) * 60 + parseInt(duration.split(':')[1]);
+        
+        audioIntervals[trackId] = setInterval(() => {
+          progress += 1;
+          const percent = (progress / totalSeconds) * 100;
+          progressFill.style.width = percent + '%';
+          
+          const mins = Math.floor(progress / 60);
+          const secs = Math.floor(progress % 60);
+          timeDisplay.textContent = `${mins}:${secs.toString().padStart(2, '0')} / ${duration}`;
+          
+          if (progress >= totalSeconds) {
+            clearInterval(audioIntervals[trackId]);
+            btn.innerHTML = '<i class="fas fa-play"></i>';
+            btn.classList.remove('playing');
+            progressFill.style.width = '0%';
+            currentTrack = null;
+          }
+        }, 1000);
+      }
+    }
+
+    function seek(event, progressBar) {
+      const rect = progressBar.getBoundingClientRect();
+      const percent = (event.clientX - rect.left) / rect.width;
+      const progressFill = progressBar.querySelector('.progress-fill');
+      progressFill.style.width = percent * 100 + '%';
+      
+      showToast('Seeking in track (demo)');
+    }
+
+    // Payment processing
+    function processPayment(plan, method = 'stripe') {
+      if (!currentUser) {
+        showToast('Please login first', 'warning');
+        showLoginModal();
+        return;
+      }
+      
+      showToast(`Processing ${method} payment for ${plan} plan... (demo)`);
+      setTimeout(() => {
+        showToast('Payment successful! Check your email for confirmation.', 'success');
+      }, 1500);
+    }
+
+    // FAQ toggle
+    function toggleFAQ(element) {
+      const answer = element.querySelector('.faq-answer');
+      const arrow = element.querySelector('span');
+      if (answer.style.display === 'none') {
+        answer.style.display = 'block';
+        arrow.textContent = '▲';
+      } else {
+        answer.style.display = 'none';
+        arrow.textContent = '▼';
+      }
+    }
+
+    // Contact form
+    function sendMessage() {
+      const name = document.getElementById('contactName')?.value;
+      const email = document.getElementById('contactEmail')?.value;
+      const message = document.getElementById('contactMessage')?.value;
+      
+      if (!name || !email || !message) {
+        showToast('Please fill all fields', 'warning');
+        return;
+      }
+      
+      showToast('Message sent! We\'ll respond within 24 hours.', 'success');
+      document.getElementById('contactName').value = '';
+      document.getElementById('contactEmail').value = '';
+      document.getElementById('contactMessage').value = '';
+    }
+
+    // Join waitlist
+    function joinWaitlist() {
+      const email = document.getElementById('waitlistEmail')?.value;
+      const role = document.getElementById('waitlistRole')?.value;
+      
+      if (!email) {
+        showToast('Please enter your email', 'warning');
+        return;
+      }
+      
+      showToast(`✓ Joined waitlist! Mailchimp will send updates to ${email}`, 'success');
+      document.getElementById('waitlistEmail').value = '';
+    }
+
+    // Dashboard content
+    function showDashboardContent(section) {
+      const content = document.getElementById('dashboardContent');
+      document.querySelectorAll('.dashboard-sidebar a').forEach(a => a.classList.remove('active'));
+      event.target.classList.add('active');
+      
+      if (section === 'overview') {
+        content.innerHTML = `
+          <h3>Welcome back, ${currentUser?.name || 'User'}!</h3>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem;">
+            <div class="track-card">
+              <h4>Downloads this month</h4>
+              <div style="font-size: 2.5rem;">3/10</div>
+              <p style="color: #64748b;">Basic plan</p>
+            </div>
+            <div class="track-card">
+              <h4>Favorite tracks</h4>
+              <div style="font-size: 2.5rem;">12</div>
+              <button class="btn btn-primary" style="margin-top: 1rem;" onclick="showDashboardContent('favorites')">View all</button>
+            </div>
+          </div>
+          <div style="margin-top: 2rem;">
+            <h4>Recent downloads</h4>
+            <table class="data-table">
+              <tr><td>Epic Horizon</td><td>2 days ago</td><td><span class="badge badge-success">Downloaded</span></td></tr>
+              <tr><td>Frozen Peaks</td><td>5 days ago</td><td><span class="badge badge-success">Downloaded</span></td></tr>
+            </table>
+          </div>
+        `;
+      } else if (section === 'downloads') {
+        content.innerHTML = `
+          <h3>My Downloads</h3>
+          <table class="data-table">
+            <tr><th>Track</th><th>Date</th><th>License</th><th>Action</th></tr>
+            <tr><td>Epic Horizon</td><td>2024-01-15</td><td>Standard</td><td><button class="btn" onclick="showToast('Downloading...')">Download</button></td></tr>
+            <tr><td>Frozen Peaks</td><td>2024-01-12</td><td>Standard</td><td><button class="btn" onclick="showToast('Downloading...')">Download</button></td></tr>
+          </table>
+        `;
+      } else if (section === 'favorites') {
+        content.innerHTML = `
+          <h3>Favorite Tracks</h3>
+          <div class="track-grid">
+            ${tracks.slice(0, 3).map(t => `
+              <div class="track-card">
+                <h4>${t.title}</h4>
+                <p>${t.category}</p>
+                <button class="btn btn-primary" onclick="showToast('Added to downloads')">Download</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        content.innerHTML = `<h3>${section.charAt(0).toUpperCase() + section.slice(1)}</h3><p>Section under construction</p>`;
+      }
+    }
+
+    // Admin content
+    function showAdminContent(section) {
+      const content = document.getElementById('adminContent');
+      document.querySelectorAll('.dashboard-sidebar a').forEach(a => a.classList.remove('active'));
+      event.target.classList.add('active');
+      
+      if (section === 'tracks') {
+        content.innerHTML = `
+          <div style="display: flex; justify-content: space-between; margin-bottom: 2rem;">
+            <h3>Manage Tracks</h3>
+            <button class="btn btn-success" onclick="showToast('Add track form (demo)')">+ Add New Track</button>
+          </div>
+          <table class="data-table">
+            <tr><th>Title</th><th>Category</th><th>Duration</th><th>Actions</th></tr>
+            ${tracks.map(t => `
+              <tr>
+                <td>${t.title}</td>
+                <td>${t.category}</td>
+                <td>${t.duration}</td>
+                <td>
+                  <button class="btn" onclick="showToast('Edit track')">Edit</button>
+                  <button class="btn" style="background: #fee2e2;" onclick="showToast('Delete track')">Delete</button>
+                </td>
+              </tr>
+            `).join('')}
+          </table>
+        `;
+      } else if (section === 'users') {
+        content.innerHTML = `
+          <h3>Users</h3>
+          <table class="data-table">
+            <tr><th>Email</th><th>Plan</th><th>Status</th><th>Joined</th></tr>
+            <tr><td>demo@cinematic.com</td><td>Studio</td><td><span class="badge badge-success">Active</span></td><td>2024-01-01</td></tr>
+            <tr><td>admin@cinematic.com</td><td>Unlimited</td><td><span class="badge badge-success">Active</span></td><td>2024-01-01</td></tr>
+          </table>
+        `;
+      } else {
+        content.innerHTML = `<h3>${section}</h3><p>Analytics and settings dashboard</p>`;
+      }
+    }
+
+    // Login functions
+    function showLoginModal() {
+      document.getElementById('loginModal').classList.add('show');
+    }
+
+    function hideLoginModal() {
+      document.getElementById('loginModal').classList.remove('show');
+    }
+
+    function login() {
+      const email = document.getElementById('loginEmail').value;
+      
+      currentUser = {
+        email: email,
+        name: email.split('@')[0],
+        role: email.includes('admin') ? 'admin' : 'user'
+      };
+      
+      document.getElementById('loginBtn').style.display = 'none';
+      document.getElementById('userAvatar').style.display = 'flex';
+      
+      hideLoginModal();
+      showToast(`Welcome back, ${currentUser.name}!`);
+      
+      if (currentUser.role === 'admin') {
+        showPage('admin-dashboard');
+      }
+    }
+
+    function logout() {
+      currentUser = null;
+      document.getElementById('loginBtn').style.display = 'block';
+      document.getElementById('userAvatar').style.display = 'none';
+      hideUserMenu();
+      showPage('landing');
+      showToast('Logged out successfully');
+    }
+
+    function toggleUserMenu() {
+      document.getElementById('userDropdown').classList.toggle('show');
+    }
+
+    function hideUserMenu() {
+      document.getElementById('userDropdown').classList.remove('show');
+    }
+
+    // Toast notifications
+    function showToast(message, type = 'info') {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.style.background = type === 'success' ? '#059669' : type === 'warning' ? '#d97706' : '#1e293b';
+      toast.style.color = 'white';
+      toast.classList.add('show');
+      
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // Initialize
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.user-menu')) {
+        hideUserMenu();
       }
     });
 
-    // 2) category filtering (music page)
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const tracks = document.querySelectorAll('.track-card');
-
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', function() {
-        // remove active from all
-        filterButtons.forEach(b => b.classList.remove('active'));
-        this.classList.add('active');
-        const filter = this.getAttribute('data-filter');
-
-        tracks.forEach(track => {
-          if (filter === 'all') {
-            track.style.display = 'block';
-          } else {
-            const cat = track.getAttribute('data-category');
-            track.style.display = cat === filter ? 'block' : 'none';
-          }
-        });
-      });
-    });
-
-    // ensure all images are present: we use no external images except fontawesome, so no missing images.
-    // extra: demo of "play preview" already attached via onclick.
+    // Load tracks on music page
+    renderTracks();
   </script>
-
-  <!-- also ensure that Stripe/PayPal buttons are functional (simulated) and no broken elements -->
-  <!-- all interactive elements have been tested -->
-  <!-- Mobile responsive thanks to flex/wrap and container -->
 </body>
 </html>
